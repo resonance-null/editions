@@ -1,0 +1,53 @@
+"""Verify the reader-facing Markdown links in the bilingual catalogue, offline."""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTENTS = (
+    "README.md", "README.en.md", "README.uk.md",
+    "library/README.md", "library/README.uk.md",
+    "library/ai-ontology/README.md",
+    "library/movy-1-20/README.md", "library/movy-1-20/README.uk.md",
+)
+MARKDOWN_LINK = re.compile(r"\[[^\]\n]*\]\(([^\s)]+)\)")
+IMAGE_SOURCE = re.compile(r'<img\b[^>]*\bsrc="([^"]+)"')
+
+
+def main() -> None:
+    english = (ROOT / "README.md").read_bytes()
+    if english != (ROOT / "README.en.md").read_bytes():
+        raise ValueError("The English catalogue and its alternate URL differ")
+    sequence = ROOT / "library/movy-1-20"
+    manuscripts = {f"books/{page.name}" for page in (sequence / "books").glob("*.md")}
+    for index in (sequence / "README.md", sequence / "README.uk.md"):
+        listed = re.findall(r"^\d+\. \[.*?\]\((books/[^)]+)\)", index.read_text(), re.MULTILINE)
+        if len(listed) != 20 or set(listed) != manuscripts:
+            raise ValueError(f"Incomplete contents in {index.name}")
+    checked = 0
+    for name in CONTENTS:
+        page = ROOT / name
+        text = page.read_text(encoding="utf-8")
+        for href in [*MARKDOWN_LINK.findall(text), *IMAGE_SOURCE.findall(text)]:
+            link = urlsplit(href)
+            if link.scheme == "https":
+                continue
+            if link.scheme or link.netloc:
+                raise ValueError(f"{name}: unsupported link {href}")
+            target = (page.parent / unquote(link.path)).resolve() if link.path else page
+            if not target.is_relative_to(ROOT) or not target.is_file():
+                raise ValueError(f"{name}: missing local target {href}")
+            if link.fragment:
+                body = target.read_text(encoding="utf-8")
+                headings = re.findall(r"^#{1,6} +(.+)$", body, re.MULTILINE)
+                anchors = {re.sub(r"[^\w -]", "", item.lower()).replace(" ", "-") for item in headings}
+                if unquote(link.fragment) not in anchors:
+                    raise ValueError(f"{name}: missing section {href}")
+            checked += 1
+    print(f"{checked} local catalogue links checked")
+
+
+if __name__ == "__main__":
+    main()
