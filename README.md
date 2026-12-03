@@ -12,6 +12,6 @@ When an AI agent changes a decision, what can a reader check afterward? This boo
 
 ### Languages 1–20
 
-Twenty original texts in Ukrainian, from *SOMA* to *LUDYNA*. Each can be read on its own.
+Twenty books, from *SOMA* to *LUDYNA*. Read the English translations or open the Ukrainian original from any book.
 
-[Browse the twenty texts](library/movy-1-20/README.md) · [Read SOMA in Ukrainian](library/movy-1-20/books/01-soma.md)
+[Browse the twenty texts](library/movy-1-20/README.md) · [Read SOMA in English](library/movy-1-20/en/01-soma.md)

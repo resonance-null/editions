@@ -21,11 +21,19 @@ def main() -> None:
     if english != (ROOT / "README.en.md").read_bytes():
         raise ValueError("The English catalogue and its alternate URL differ")
     sequence = ROOT / "library/movy-1-20"
-    manuscripts = {f"books/{page.name}" for page in (sequence / "books").glob("*.md")}
-    for index in (sequence / "README.md", sequence / "README.uk.md"):
-        listed = re.findall(r"^\d+\. \[.*?\]\((books/[^)]+)\)", index.read_text(), re.MULTILINE)
-        if len(listed) != 20 or set(listed) != manuscripts:
+    ukrainian = sorted((sequence / "books").glob("*.md"))
+    english_series = sorted((sequence / "en").glob("*.md"))
+    if len(ukrainian) != 20 or [page.name for page in ukrainian] != [page.name for page in english_series]:
+        raise ValueError("Every Ukrainian book must have an English edition")
+    for name, books in (("README.md", english_series), ("README.uk.md", ukrainian)):
+        index = sequence / name
+        listed = re.findall(r"^\d+\. \[.*?\]\(([^)]+)\)", index.read_text(encoding="utf-8"), re.MULTILINE)
+        if listed != [page.relative_to(sequence).as_posix() for page in books]:
             raise ValueError(f"Incomplete contents in {index.name}")
+    for page in english_series:
+        header = page.read_text(encoding="utf-8").splitlines()[:5]
+        if f"[Український оригінал](../books/{page.name})" not in " ".join(header):
+            raise ValueError(f"Missing Ukrainian edition link in {page.name}")
     checked = 0
     for name in CONTENTS:
         page = ROOT / name
