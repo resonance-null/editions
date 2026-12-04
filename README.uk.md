@@ -15,3 +15,5 @@
 Двадцять авторських текстів українською, від *SOMA* до *LUDYNA*. Кожен можна читати окремо.
 
 [Зміст циклу](library/movy-1-20/README.uk.md) · [Читати SOMA](library/movy-1-20/books/01-soma.md)
+
+Щодо перевидання або перекладу [напишіть Resonance Null](https://resonance-null.github.io/uk/#contact). Для «Онтології AI» діє [примітка про авторство й права](https://github.com/resonance-null/ai-ontology/blob/main/AUTHORS.md).
