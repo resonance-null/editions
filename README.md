@@ -15,3 +15,5 @@ When an AI agent changes a decision, what can a reader check afterward? This boo
 Twenty books, from *SOMA* to *LUDYNA*. Read the English translations or open the Ukrainian original from any book.
 
 [Browse the twenty texts](library/movy-1-20/README.md) · [Read SOMA in English](library/movy-1-20/en/01-soma.md)
+
+For republication or translation requests, [contact Resonance Null](https://resonance-null.github.io/#contact). See [AI Ontology authorship and rights](https://github.com/resonance-null/ai-ontology/blob/main/AUTHORS.md) for that edition.
