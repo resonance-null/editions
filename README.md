@@ -8,7 +8,7 @@
 
 When an AI agent changes a decision, what can a reader check afterward? This book follows the links between memory, evidence and revision. The current edition includes the studies behind its examples.
 
-[Read in English](https://github.com/resonance-null/ai-ontology/blob/main/BOOK_EN.md) · [English PDF](https://github.com/resonance-null/ai-ontology/blob/main/docs/downloads/ai-ontology-book-01-en.pdf) · [Earlier edition](library/ai-ontology/BOOK.en.md)
+[Read in English](https://github.com/resonance-null/ai-ontology/blob/main/BOOK_EN.md) · [Tagged English PDF](https://resonance-null.github.io/ai-ontology/downloads/ai-ontology-book-01-en-tagged.pdf) · [Earlier edition](library/ai-ontology/BOOK.en.md)
 
 ### Languages 1–20
 
