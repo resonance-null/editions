@@ -8,7 +8,7 @@
 
 Коли агент переглядає рішення, як потім перевірити, що на це вплинуло? Книга простежує зв’язок між пам’яттю, доказами й переглядом рішень. Чинне видання містить дослідження, на яких побудовано приклади.
 
-[Читати українською](https://github.com/resonance-null/ai-ontology/blob/main/BOOK_UA.md) · [Український PDF](https://github.com/resonance-null/ai-ontology/blob/main/docs/downloads/ai-ontology-book-01-uk.pdf) · [Попередня редакція](library/ai-ontology/BOOK.uk.md)
+[Читати українською](https://github.com/resonance-null/ai-ontology/blob/main/BOOK_UA.md) · [Український PDF зі структурними тегами](https://resonance-null.github.io/ai-ontology/downloads/ai-ontology-book-01-uk-tagged.pdf) · [Попередня редакція](library/ai-ontology/BOOK.uk.md)
 
 ### Мови 1–20
 
